@@ -14,14 +14,17 @@ class Solution {
             }
             
             num.add(sum);
-            sum = 0;
             
-            if (start == elements.length - 1) {
-                start = 0;
-                limit++;
-            } else {
+            while (start <= elements.length-1) {
+                sum -= elements[start % elements.length];
                 start++;
+                sum += elements[(start + limit - 1) % elements.length];
+                num.add(sum);
             }
+            
+            sum = 0;
+            start = 0;
+            limit++;
             
         }
         
