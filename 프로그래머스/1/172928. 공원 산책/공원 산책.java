@@ -13,6 +13,7 @@ class Solution {
                 if (alp == 'S') {
                     sY = i;
                     sX = j;
+                    break;
                 }
             }          
         }
@@ -20,7 +21,7 @@ class Solution {
         for (int i = 0; i < routes.length; i++) {
             char dir = routes[i].charAt(0);
             
-            int count = Character.getNumericValue(routes[i].charAt(2));
+            int count = Character.getNumericValue(routes[i].charAt(2));          
             
             switch (dir) {
                 case 'E' :
@@ -63,22 +64,22 @@ class Solution {
     public boolean check(char dir, int sY, int sX, int count, String[] park) {
         switch (dir) {
                 case 'E' :
-                    for (int i = sX; i <= sX + count; i++) {
+                    for (int i = sX + 1; i <= sX + count; i++) {
                         if (park[sY].charAt(i) == 'X') return false;
                     }
                     break;
                 case 'W' :
-                    for (int i = sX; i >= sX - count; i--) {
+                    for (int i = sX - 1; i >= sX - count; i--) {
                         if (park[sY].charAt(i) == 'X') return false;
                     }
                     break;
                 case 'N' :
-                    for (int i = sY; i >= sY - count; i--) {
+                    for (int i = sY - 1; i >= sY - count; i--) {
                         if (park[i].charAt(sX) == 'X') return false;
                     }
                     break;
                 case 'S' :
-                    for (int i = sY; i <= sY + count; i++) {
+                    for (int i = sY + 1; i <= sY + count; i++) {
                         if (park[i].charAt(sX) == 'X') return false;
                     }
                     break;
