@@ -4,25 +4,21 @@ class Solution {
     public int solution(int[] order) {
         int answer = 0;
         
-        Stack<Integer> con = new Stack<>();
+        int current = 1;
         
-        Stack<Integer> bojo = new Stack<>();
-        
-        for (int i = order.length; i > 0; i--) {
-            con.push(i);
-        }
+        Deque<Integer> bojo = new ArrayDeque<>();
         
         for (int i = 0; i < order.length; i++) {
             int num = order[i];
             
-            while (!con.isEmpty() && num >= con.peek()) {
-                int n = con.pop();
-                bojo.push(n);
+            while (num > current) {
+                bojo.push(current);
+                current++;
             }
             
-            if (!con.isEmpty() && num == con.peek()) {
+            if (num == current) {
+                current++;
                 answer++;
-                con.pop();
             } else if (!bojo.isEmpty() && num == bojo.peek()) {
                 answer++;
                 bojo.pop();
